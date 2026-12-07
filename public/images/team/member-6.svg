@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A4BFF"/><stop offset="1" stop-color="#BBA3FF"/></linearGradient></defs>
+<rect width="600" height="750" fill="url(#g)"/>
+<circle cx="470" cy="140" r="110" fill="#fff" opacity=".12"/>
+<path d="M60 750c0-170 100-250 240-250s240 80 240 250z" fill="#0E1730" opacity=".85"/>
+<rect x="255" y="430" width="90" height="90" rx="30" fill="#B97A53"/>
+<ellipse cx="300" cy="330" rx="105" ry="125" fill="#B97A53"/>
+<path d="M195 320c-10-110 60-160 120-155 70 5 100 70 90 150-25-45-70-70-120-65-45 4-75 25-90 70z" fill="#1B1B1B"/>
+<text x="300" y="720" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#fff" opacity=".6">PLACEHOLDER</text>
+</svg>
