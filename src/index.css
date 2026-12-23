@@ -313,3 +313,12 @@ blockquote footer { display: grid; }
   .graph-edge { stroke-dashoffset: 0; }
   .graph-node { opacity: 1; }
 }
+
+/* ================= Admin-related additions ================= */
+.hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.img-loading { background: var(--alt); }
+.logo-img { display: block; object-fit: contain; }
+.social-row { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; padding-block-start: 0.4rem; }
+.social-row a:hover { color: var(--brand); }
+.boot { min-height: 100vh; background: var(--bg); }
+.form button[disabled] { opacity: 0.6; cursor: wait; }

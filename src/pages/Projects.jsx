@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useApp } from "../context/AppContext.jsx";
-import { projects } from "../data/data.js";
+import { useContent } from "../context/ContentContext.jsx";
 import PageHero from "../components/PageHero.jsx";
 import ProjectRow from "../components/ProjectRow.jsx";
 
@@ -8,6 +8,7 @@ const cats = ["all", "web", "mobile", "ai", "iot"];
 
 export default function Projects() {
   const { t } = useApp();
+  const { projects } = useContent();
   const [cat, setCat] = useState("all");
   const list = cat === "all" ? projects : projects.filter((p) => p.cat === cat);
   return (

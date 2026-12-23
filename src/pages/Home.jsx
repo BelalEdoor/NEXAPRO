@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useApp } from "../context/AppContext.jsx";
-import { services, projects, stats, testimonials } from "../data/data.js";
+import { useContent } from "../context/ContentContext.jsx";
 import NetworkGraph from "../components/NetworkGraph.jsx";
 import SectionHead from "../components/SectionHead.jsx";
 import ProjectRow from "../components/ProjectRow.jsx";
@@ -8,6 +8,7 @@ import Icon from "../components/Icon.jsx";
 
 export default function Home() {
   const { t, L } = useApp();
+  const { services, projects, stats, testimonials } = useContent();
   return (
     <>
       <section className="hero">

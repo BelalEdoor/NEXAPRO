@@ -1,19 +1,25 @@
 import { useState } from "react";
 import { useApp } from "../context/AppContext.jsx";
-import { contact } from "../data/data.js";
+import { useContent } from "../context/ContentContext.jsx";
+import { isConfigured } from "../supabase/config.js";
+import { sendMessage } from "../supabase/forms.js";
 import PageHero from "../components/PageHero.jsx";
 import Icon from "../components/Icon.jsx";
 
 export default function Contact() {
   const { t, L } = useApp();
+  const { contact } = useContent();
   const c = t.contact;
   const [form, setForm] = useState({ name: "", email: "", subject: 0, message: "" });
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [trap, setTrap] = useState("");
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     const err = {};
     if (!form.name.trim()) err.name = c.required;
@@ -22,8 +28,19 @@ export default function Contact() {
     if (!form.message.trim()) err.message = c.required;
     setErrors(err);
     if (Object.keys(err).length === 0) {
-      // TODO: اربطها بخادمك أو بخدمة مثل Formspree / EmailJS
-      setSent(true);
+      // حقل وهمي لصيد الروبوتات: إن امتلأ نتجاهل الرسالة بصمت
+      if (trap || !isConfigured) return setSent(true);
+      setBusy(true);
+      setFailed(false);
+      try {
+        await sendMessage({ name: form.name, email: form.email, subject: c.subjects[form.subject], message: form.message });
+        setSent(true);
+      } catch (error) {
+        console.error(error);
+        setFailed(true);
+      } finally {
+        setBusy(false);
+      }
     }
   };
 
@@ -58,7 +75,9 @@ export default function Contact() {
                 <textarea rows="6" value={form.message} onChange={set("message")} aria-invalid={!!errors.message} />
                 {errors.message && <span className="err">{errors.message}</span>}
               </label>
-              <button type="submit" className="btn">{c.send}</button>
+              <input className="hp" value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex="-1" autoComplete="off" aria-hidden="true" />
+              {failed && <p className="err">{c.sendError}</p>}
+              <button type="submit" className="btn" disabled={busy}>{c.send}</button>
             </form>
           )}
 

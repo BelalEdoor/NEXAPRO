@@ -1,4 +1,5 @@
-import { Routes, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
@@ -11,7 +12,18 @@ import Careers from "./pages/Careers.jsx";
 import Contact from "./pages/Contact.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
+// لوحة التحكم تُحمَّل عند الحاجة فقط (الرابط: /#/admin)
+const AdminApp = lazy(() => import("./admin/AdminApp.jsx"));
+
 export default function App() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith("/admin")) {
+    return (
+      <Suspense fallback={<div className="boot" aria-busy="true" />}>
+        <AdminApp />
+      </Suspense>
+    );
+  }
   return (
     <>
       <ScrollToTop />

@@ -1,12 +1,12 @@
 import { useApp } from "../context/AppContext.jsx";
-import { asset } from "../utils/asset.js";
+import Img from "./Img.jsx";
 
 export default function ProjectRow({ p, reverse }) {
   const { L, t } = useApp();
   return (
     <article className={`project ${reverse ? "reverse" : ""}`}>
       <div className="project-img">
-        <img src={asset(p.img)} alt={L(p.title)} loading="lazy" />
+        <Img src={p.img} alt={L(p.title)} loading="lazy" />
       </div>
       <div className="project-body">
         <p className="muted small">{t.projects.filters[p.cat]}</p>

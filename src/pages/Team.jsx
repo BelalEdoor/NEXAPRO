@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
 import { useApp } from "../context/AppContext.jsx";
-import { team } from "../data/data.js";
-import { asset } from "../utils/asset.js";
+import { useContent } from "../context/ContentContext.jsx";
+import Img from "../components/Img.jsx";
 import PageHero from "../components/PageHero.jsx";
 
 export default function Team() {
   const { t, L } = useApp();
+  const { team } = useContent();
   return (
     <>
       <PageHero title={t.team.title} sub={t.team.sub} />
@@ -15,7 +16,7 @@ export default function Team() {
             {team.map((m) => (
               <li key={m.id} className="member">
                 <div className="member-photo">
-                  <img src={asset(m.img)} alt={L(m.name)} loading="lazy" />
+                  <Img src={m.img} alt={L(m.name)} loading="lazy" />
                   <p className="member-bio">{L(m.bio)}</p>
                 </div>
                 <h3>{L(m.name)}</h3>

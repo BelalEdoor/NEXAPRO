@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { useApp } from "../context/AppContext.jsx";
-import { timeline, stats } from "../data/data.js";
-import { asset } from "../utils/asset.js";
+import { useContent } from "../context/ContentContext.jsx";
+import Img from "../components/Img.jsx";
 import PageHero from "../components/PageHero.jsx";
 import Icon from "../components/Icon.jsx";
 
 export default function About() {
   const { t, L } = useApp();
+  const { timeline, stats, images } = useContent();
   const a = t.about;
   return (
     <>
@@ -15,8 +16,8 @@ export default function About() {
       <section className="section">
         <div className="container two-col">
           <div className="photo-pair">
-            <img src={asset("/images/about/office-1.svg")} alt="" className="photo-lg" />
-            <img src={asset("/images/about/office-2.svg")} alt="" className="photo-sm" />
+            <Img src={images.about1 || "/images/about/office-1.svg"} alt="" className="photo-lg" />
+            <Img src={images.about2 || "/images/about/office-2.svg"} alt="" className="photo-sm" />
           </div>
           <div>
             <h2>{a.storyTitle}</h2>

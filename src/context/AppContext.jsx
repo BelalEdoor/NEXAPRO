@@ -1,5 +1,7 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import translations from "../i18n/translations.js";
+import { useContent } from "./ContentContext.jsx";
+import { applyOverrides } from "../utils/texts.js";
 
 const AppContext = createContext(null);
 
@@ -22,6 +24,9 @@ const getInitialLang = () => {
 export function AppProvider({ children }) {
   const [theme, setTheme] = useState(getInitialTheme);
   const [lang, setLang] = useState(getInitialLang);
+  const { texts } = useContent();
+  // النصوص الافتراضية + أي نصوص تم تعديلها من لوحة التحكم
+  const t = useMemo(() => applyOverrides(translations[lang], texts, lang), [lang, texts]);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -31,14 +36,14 @@ export function AppProvider({ children }) {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    document.title = translations[lang].meta.title;
+    document.title = t.meta.title;
     try { localStorage.setItem("nexa-lang", lang); } catch (e) {}
-  }, [lang]);
+  }, [lang, t]);
 
   const value = {
     theme,
     lang,
-    t: translations[lang],
+    t,
     // اختيار النص حسب اللغة من كائن { ar, en }
     L: (obj) => (obj && typeof obj === "object" ? obj[lang] : obj),
     toggleTheme: () => setTheme((p) => (p === "dark" ? "light" : "dark")),

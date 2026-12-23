@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { useApp } from "../context/AppContext.jsx";
-import { contact } from "../data/data.js";
+import { useContent } from "../context/ContentContext.jsx";
 import Logo from "./Logo.jsx";
 
 export default function Footer() {
   const { t, L } = useApp();
+  const { contact, social } = useContent();
+  const networks = [["facebook", "Facebook"], ["instagram", "Instagram"], ["linkedin", "LinkedIn"], ["x", "X"], ["github", "GitHub"], ["youtube", "YouTube"], ["whatsapp", "WhatsApp"]].filter(([k]) => social[k]);
   const keys = ["home", "about", "services", "team", "projects", "careers", "contact"];
   const paths = ["/", "/about", "/services", "/team", "/projects", "/careers", "/contact"];
   return (
@@ -31,6 +33,13 @@ export default function Footer() {
             <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
             <li><a href={`tel:${contact.phone.replace(/\s/g, "")}`} dir="ltr">{contact.phone}</a></li>
             <li>{L(contact.address)}</li>
+            {networks.length > 0 && (
+              <li className="social-row">
+                {networks.map(([k, label]) => (
+                  <a key={k} href={social[k]} target="_blank" rel="noopener noreferrer">{label}</a>
+                ))}
+              </li>
+            )}
           </ul>
         </div>
       </div>

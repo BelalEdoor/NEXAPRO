@@ -1,10 +1,11 @@
 import { useApp } from "../context/AppContext.jsx";
-import { services } from "../data/data.js";
+import { useContent } from "../context/ContentContext.jsx";
 import PageHero from "../components/PageHero.jsx";
 import Icon from "../components/Icon.jsx";
 
 export default function Services() {
   const { t, L } = useApp();
+  const { services } = useContent();
   const s = t.services;
   return (
     <>

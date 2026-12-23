@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "../context/AppContext.jsx";
-import { jobs, contact } from "../data/data.js";
+import { useContent } from "../context/ContentContext.jsx";
+import { isConfigured } from "../supabase/config.js";
+import { sendApplication } from "../supabase/forms.js";
 import PageHero from "../components/PageHero.jsx";
 import Icon from "../components/Icon.jsx";
 
@@ -10,6 +12,8 @@ function ApplyModal({ job, onClose }) {
   const { t, L } = useApp();
   const c = t.careers;
   const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const first = useRef(null);
 
   useEffect(() => {
@@ -23,10 +27,30 @@ function ApplyModal({ job, onClose }) {
     };
   }, [onClose]);
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    // TODO: اربطها بخادمك أو بخدمة مثل Formspree / EmailJS
-    setSent(true);
+    const fd = new FormData(e.currentTarget);
+    // حقل وهمي لصيد الروبوتات: إن امتلأ نتجاهل الطلب بصمت
+    if (fd.get("website")) return setSent(true);
+    if (!isConfigured) return setSent(true);
+    setBusy(true);
+    setFailed(false);
+    try {
+      await sendApplication({
+        jobId: job.id,
+        jobTitle: `${job.title.ar} / ${job.title.en}`,
+        name: fd.get("name"),
+        email: fd.get("email"),
+        link: fd.get("link"),
+        note: fd.get("note"),
+      });
+      setSent(true);
+    } catch (err) {
+      console.error(err);
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -43,8 +67,10 @@ function ApplyModal({ job, onClose }) {
             <label>{c.email}<input required type="email" name="email" autoComplete="email" dir="ltr" /></label>
             <label>{c.link}<input required type="url" name="link" placeholder="https://" dir="ltr" /></label>
             <label>{c.note}<textarea rows="4" name="note" /></label>
+            <input className="hp" name="website" tabIndex="-1" autoComplete="off" aria-hidden="true" />
+            {failed && <p className="err">{c.sendError}</p>}
             <div className="form-actions">
-              <button type="submit" className="btn">{c.send}</button>
+              <button type="submit" className="btn" disabled={busy}>{c.send}</button>
               <button type="button" className="btn btn-ghost" onClick={onClose}>{c.cancel}</button>
             </div>
           </form>
@@ -57,6 +83,7 @@ function ApplyModal({ job, onClose }) {
 export default function Careers() {
   const { t, L } = useApp();
   const c = t.careers;
+  const { jobs, contact } = useContent();
   const [dept, setDept] = useState("all");
   const [active, setActive] = useState(null);
   const list = dept === "all" ? jobs : jobs.filter((j) => j.dept === dept);
