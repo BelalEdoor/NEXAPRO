@@ -27,7 +27,7 @@ export default function Navbar() {
       <div className="container nav-inner">
         <Link to="/" className="brand" aria-label={t.brand}>
           <Logo />
-          <span>{t.brand}</span>
+         
         </Link>
 
         <nav className={`nav-links ${open ? "open" : ""}`} aria-label="Main">

@@ -1,7 +1,7 @@
 import { useContent } from "../context/ContentContext.jsx";
 import Img from "./Img.jsx";
 
-export default function Logo({ size = 34 }) {
+export default function Logo({ size = 100 }) {
   const { images } = useContent();
   if (images.logo) {
     return <Img src={images.logo} alt="" className="logo-img" style={{ height: size, width: "auto", maxWidth: size * 3 }} />;
